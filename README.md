@@ -6,7 +6,7 @@
 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 15, 32, 35, 162, 163
 ```
 
-[Read the four-page proof](factorial-gaps.pdf) · [Explore examples](https://factorial-gaps.dynamicraisin6.chatgpt.site/) · [Inspect the Lean proofs](A350046-Lean/README.md) · [Cite this note](citation.bib)
+[Read the article (PDF)](factorial-gaps-article.pdf) · [LaTeX source](factorial-gaps-article.tex) · [Explore examples](https://factorial-gaps.dynamicraisin6.chatgpt.site/) · [Inspect the Lean proofs](A350046-Lean/README.md) · [Cite this note](citation.bib)
 
 ## The question
 
@@ -24,7 +24,7 @@ $$
 F(p)=1+\left\lfloor 4x+\frac{2(p-x)^2}{p}\right\rfloor.
 $$
 
-The expression is nondecreasing. For large $m$, a short interval contains more primes than possible values of $F$. Two consecutive odd primes $p<q$ therefore have equal scores. Their exponent gap is $2(q-p)$, a positive multiple of four. Sections 2 and 3 of the paper suffice for finiteness. Section 4 generalizes the argument to consecutive runs, and Section 5 covers the remaining finite range.
+The expression is nondecreasing. For large $m$, a short interval contains more primes than possible values of $F$. Two consecutive odd primes $p<q$ therefore have equal scores. Their exponent gap is $2(q-p)$, a positive multiple of four. Sections 2 and 3 of the article prove finiteness and the result on consecutive runs. Section 4 covers the remaining finite range. Section 5 describes the two Lean projects.
 
 ## Reproduce the checks
 
@@ -48,15 +48,18 @@ Compare with [the recorded output](finite-checks.txt). Python uses Legendre's fo
 
 The finiteness proof uses the strong prime number theorem. The printed classification uses a published explicit estimate for Chebyshev’s theta function. The formal classification uses a different bound and a separate proof export. Its [build guide](A350046-Lean/exact/README.md) explains the dependencies and which intermediate statements take a bound as an argument. See the [verification transcript](Lean-verification.txt) for the final statements and their axioms.
 
-The [Lean archive](A350046-Lean.zip) and the expanded directory contain the same sources. To check the version 1.0 files against the published checksums, run
+The [Lean archive](A350046-Lean.zip) and the expanded directory contain the same sources. To check both editions and the Lean source against the published checksums, run
 
 ```sh
 shasum -a 256 -c SHA256SUMS
+shasum -a 256 -c ARTICLE-SHA256SUMS
 (cd A350046-Lean && shasum -a 256 -c SHA256SUMS)
 ```
 
 ## Provenance
 
-*Composite gaps in factorial exponents*, research note, version 1.0, 13 December 2026. [LaTeX source](factorial-gaps.tex) · [Original release](https://factorial-gaps.dynamicraisin6.chatgpt.site/files/A350046-v1.zip)
+*Composite gaps in factorial exponents*, research note, version 1.0, 13 December 2026.
+
+The [article edition](factorial-gaps-article.pdf) presents the same results in theorem-and-proof format. The original [research note](factorial-gaps.pdf) and its [LaTeX source](factorial-gaps.tex) are preserved in the [version 1.0 archive](https://factorial-gaps.dynamicraisin6.chatgpt.site/files/A350046-v1.zip).
 
 A human initiated this project and requested independent checks and formal verification. OpenAI Codex selected the problem, developed the arguments, wrote the programs and Lean formalization, and drafted the paper. The note has no personal byline and has not undergone external peer review. Formal verification checks the stated mathematics. Historical priority remains a separate question.
