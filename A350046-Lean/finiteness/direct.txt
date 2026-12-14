@@ -1,0 +1,14 @@
+factorial_exceptions_finite :
+  {m |
+      2 ≤ m ∧
+        ∀ (p q : ℕ),
+          Nat.Prime p →
+            Nat.Prime q →
+              p < q →
+                q ≤ m →
+                  (∀ (r : ℕ), p < r → r < q → ¬Nat.Prime r) →
+                    ¬∃ a b,
+                        1 < a ∧
+                          1 < b ∧
+                            (↑(m.factorial.factorization p) - ↑(m.factorial.factorization q)).natAbs = a * b}.Finite
+'factorial_exceptions_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

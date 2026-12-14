@@ -1,0 +1,50 @@
+def FactorialGaps.Original : ℕ → Prop :=
+fun m =>
+  2 ≤ m ∧
+    ∀ (p q : ℕ),
+      Nat.Prime p →
+        Nat.Prime q →
+          p < q →
+            q ≤ m →
+              (∀ (r : ℕ), p < r → r < q → ¬Nat.Prime r) →
+                ¬∃ a b, 1 < a ∧ 1 < b ∧ (↑(m.factorial.factorization p) - ↑(m.factorial.factorization q)).natAbs = a * b
+def FactorialGaps.HasRun : ℕ → ℕ → ℕ → Prop :=
+fun m h r =>
+  ∃ S,
+    r < S.card ∧
+      (∀ p ∈ S, Nat.Prime p ∧ p ≤ m) ∧
+        (∀ p ∈ S, ∀ q ∈ S, ∀ (t : ℕ), Nat.Prime t → p < t → t < q → t ∈ S) ∧
+          ∀ p ∈ S,
+            ∀ q ∈ S,
+              Adj m p q →
+                0 < FactorialGaps.E m p - FactorialGaps.E m q ∧ 2 * h ∣ FactorialGaps.E m p - FactorialGaps.E m q
+FactorialGaps.original_finite : {m | Original m}.Finite
+FactorialGaps.a350046_finite : {m | Good m}.Finite
+FactorialGaps.long_runs (h r : ℕ) (hh : 2 ≤ h) (hr : 1 ≤ r) : ∀ᶠ (m : ℕ) in Filter.atTop, HasRun m h r
+FactorialGaps.eventually_four : ∀ᶠ (m : ℕ) in Filter.atTop, HasGap m 2
+'FactorialGaps.original_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialGaps.a350046_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialGaps.long_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialGaps.eventually_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialGaps.explicit_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FactorialGaps.E : ℕ → ℕ → ℕ :=
+fun m p => m.factorial.factorization p
+def E : ℝ :=
+ZeroInequality.choose
+def FactorialGaps.Adj : ℕ → ℕ → ℕ → Prop :=
+fun m p q => Nat.Prime p ∧ Nat.Prime q ∧ p < q ∧ q ≤ m ∧ ∀ (r : ℕ), p < r → r < q → ¬Nat.Prime r
+def FactorialGaps.HasGap : ℕ → ℕ → Prop :=
+fun m h =>
+  ∃ p q, Adj m p q ∧ 0 < FactorialGaps.E m p - FactorialGaps.E m q ∧ 2 * h ∣ FactorialGaps.E m p - FactorialGaps.E m q
+def FactorialGaps.terms : List ℕ :=
+[2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 15, 32, 35, 162, 163]
+def FactorialGaps.ThetaBound : ℝ → Prop :=
+fun x => ∀ (t : ℝ), x ≤ t → |Chebyshev.theta t - t| ≤ t / (5 * Real.log t ^ 2)
+FactorialGaps.exact_below (m : ℕ) (hm : m < 2 * 4000000 ^ 2) :
+  (Original m ↔ m ∈ terms) ∧ (1799 ≤ m → HasGap m 2) ∧ (m = 1798 → ¬HasGap m 2)
+FactorialGaps.cutoff_witness : ¬HasGap 1798 2
+FactorialGaps.exact_of_theta (H : ThetaBound 4000000) (m : ℕ) :
+  (Original m ↔ m ∈ terms) ∧ (1799 ≤ m → HasGap m 2) ∧ (m = 1798 → ¬HasGap m 2)
+'FactorialGaps.exact_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialGaps.cutoff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialGaps.exact_of_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
