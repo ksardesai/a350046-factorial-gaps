@@ -1,0 +1,8 @@
+con-ron: parse done: 19195 fold records — the file's 19194, 1 built-in prelude records synthesised; store 1551086 expression, 318 level, 110608 name nodes t=0.389s (parse 0.389s)
+con-ron: install 0/19195 inductive Eq t=0.406s
+con-ron: install 10000/19195 theorem abs_mul t=0.628s
+con-ron: install done: 19195/19195 declarations installed, 18594 checks pending; store 1721658 expression (1721658 persistent), 944 level, 111688 name nodes t=0.803s (install 0.414s)
+con-ron: check 10000/18594 theorem Lean.Grind.Linarith.instReflBEqPoly t=195.860s
+con-ron: check done: 18594/18594 t=196.717s (check 195.914s)
+con-ron: done: parse 0.389s, install 0.414s, check 195.914s, 2 workers t=196.720s
+con-ron: accepted 19194 declarations (--verified)
