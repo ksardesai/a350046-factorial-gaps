@@ -1,0 +1,161 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{172C3B}
+\definecolor{teal}{HTML}{00695F}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Composite gaps in factorial exponents},pdfauthor={},pdfsubject={A proof of finiteness and the complete list for OEIS A350046}]{hyperref}
+\setlength\textwidth{6.36in}
+\setlength\oddsidemargin{0.07in}
+\setlength\textheight{8.92in}
+\setlength\topmargin{-0.52in}
+\setlength\headheight{18pt}
+\setlength\headsep{19pt}
+\setlength\footskip{31pt}
+\setlength\parindent{0pt}
+\setlength\parskip{4pt}
+\setlength\emergencystretch{1em}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\raggedbottom
+\newcommand{\topic}[1]{\par\vspace{7pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\site}{https://factorial-gaps.dynamicraisin6.chatgpt.site/}
+\newcommand{\OEentry}{\href{https://oeis.org/A350046}{OEIS A350046}}
+\newcommand{\hdr}{\small\sffamily\color{teal} NUMBER THEORY\hfill\OEentry}
+\makeatletter
+\def\ps@note{\def\@oddhead{\vbox{\hbox to\textwidth{\hdr}\vskip5pt\color{teal}\hrule}}\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{ink}\href{\site}{Research note\enspace /\enspace Version 1.0}\hfill 13 December 2026\hfill\thepage\enspace /\enspace 4}}}
+\makeatother
+\pagestyle{note}
+\linespread{1.09}
+\begin{document}
+\color{ink}
+{\LARGE\bfseries Composite gaps in factorial exponents\par}
+{\small\sffamily\color{teal}Research note\quad /\quad 13 December 2026\quad /\quad Not peer reviewed\par}
+\vspace{5pt}
+\textbf{Abstract.}
+Write the prime factors of a factorial in increasing order and consider the differences between adjacent exponents. We prove that exactly fifteen factorials $m!$ with $m\ge2$ have no composite difference. For every $m\ge1799$ a positive difference divisible by four occurs, and the cutoff is sharp. The proof counts primes near $\sqrt{m/2}$ where the integer function $2p+v_p(m!)$ varies slowly. The same argument gives arbitrarily long runs of adjacent positive differences with a prescribed even divisor.
+
+\topic{1. The question and the answer}
+For a prime $p\le m$ let $e_m(p)=v_p(m!)$. For consecutive primes $p<q\le m$ call $e_m(p)-e_m(q)$ a \emph{gap}. Legendre's formula
+\[
+ e_m(p)=\sum_{j\ge1}\fl{m/p^j}
+\]
+shows that all gaps are nonnegative. Neither zero nor one is composite. Devansh Singh asked in 2021 whether only finitely many $m\ge2$ avoid composite gaps [1]. Jon E. Schoenfield reported a search through $10^{10}$ [1].
+
+\lead{Theorem 1} The integers $m\ge2$ with no composite gap are exactly
+\[
+ \mathbf{2,3,4,5,6,7,8,9,12,13,15,32,35,162,163}.
+\]
+Every $m\ge1799$ has a positive gap divisible by $4$. The integer $1798$ has no such gap.
+
+When $m=2$, there is only one prime, so the condition holds vacuously. For a larger example, $e_{163}(2)=159$ and $e_{163}(3)=80$. Their difference is prime. Multiplying by $164$ raises the first exponent by two and leaves the second fixed, producing the composite gap $81$. The threshold $1799$ concerns divisibility by four. A gap of exactly four, suggested in the discussion of [1], would be stronger.
+
+\topic{2. How a repeated value forces a gap}
+Put $x=\sqrt{m/2}>2$. For any prime $x<p\le\sqrt m$ one has $1\le m/p^2<2$ and $p^3>m$. Only two terms in Legendre's formula contribute. Hence
+\begin{equation}
+ F(p):=2p+e_m(p)=1+\fl{4x+\frac{2(p-x)^2}{p}}.
+\end{equation}
+Indeed, expanding the expression inside the floor gives $2p+m/p$. This has derivative $2-2x^2/p^2>0$ for $p>x$. Thus $F$ is nondecreasing. If any two primes in this interval have the same value of $F$, so does every prime between them. Some consecutive primes $p<q$ therefore satisfy
+\[
+ e_m(p)-e_m(q)=2(q-p).
+\]
+Both primes are odd, so the gap is a positive multiple of four.
+
+\clearpage
+\topic{3. The infinite range}
+Throughout, $\log$ denotes the natural logarithm. Write $\theta(t)=\sum_{p\le t}\log p$, summing over primes. By Broadbent, Kadiri, Lumley, Ng and Wilk [2, Corollary 11.2], also stated by Dusart [3, Theorem 5.2],
+\begin{equation}
+ |\theta(t)-t|\le\frac{t}{5\log^2 t}\qquad(t\ge4\,000\,000).
+\end{equation}
+This estimate is unconditional. For $x\ge4\,000\,000$ set
+\[
+ L=\log x,\qquad y=x+x/L^2,\qquad T=x/L^3.
+\]
+Then $L>15$ and $y<\sqrt{2}\,x=\sqrt m$. Applying (2) at $x$ and $y$ gives
+\[
+ \theta(y)-\theta(x)\ge \frac{x}{L^2}-\frac{x+y}{5L^2}>\frac{2x}{5L^2},
+\]
+since $y<2x$. As $\log y<2L$, the number of primes in $(x,y]$ is greater than $T/5$.
+
+On the same interval the variable term $2(p-x)^2/p$ in (1) is between $0$ and $2x/L^4$. Taking floors on a real interval of length $d$ gives at most $d+2$ distinct integers. Thus the number of values of $F$ is at most
+\[
+ 2+\frac{2T}{L}<2+\frac{2T}{15}<\frac{T}{5}.
+\]
+The last step needs $T>30$. The function $x/(\log x)^3$ increases when $\log x>3$, and at $4\,000\,000$ its value exceeds $4\,000\,000/16^3>900$. A repeated value follows. This already answers Singh's finiteness question without a finite search.
+
+\topic{4. Runs of consecutive gaps}
+\lead{Theorem 2} Fix integers $h\ge2$ and $r\ge1$. Every sufficiently large $m$ has $r$ consecutive gaps which are positive multiples of $2h$.
+
+\textit{Proof.} Now put $x=\sqrt{m/h}$ and define $L,y,T$ as above. The count of primes in $(x,y]$ still exceeds $T/5$. For sufficiently large $x$ we have $x>h$ and $h/(1+1/L^2)^2>h-1$. For every prime in the interval,
+\[
+ h-1<m/p^2<h,\qquad p^3>m.
+\]
+Consequently
+\[
+ hp+e_m(p)=h-1+\fl{2hx+\frac{h(p-x)^2}{p}}.
+\]
+The right side is nondecreasing and takes at most $2+hT/L$ values. If every constant block contained at most $r$ primes, there would be at most $r(2+hT/L)$ primes. This is less than $T/5$ for large $x$, since $2r/T+rh/L\to0$. A block of at least $r+1$ consecutive primes gives $r$ gaps $h(q-p)$, as claimed.\hfill$\square$
+
+\clearpage
+\topic{5. Completing the classification}
+It remains to cover $m<2(4\,000\,000)^2$. Two short programs in the \href{\site}{supplement} perform the calculations independently. The Lean proof described on the next page provides a third check. All ranges below use $x=\sqrt{m/2}$.
+
+\lead{Four primes at a time} Suppose $3000\le x<4\,000\,000$. Let $a$ be the largest prime at most $x$, and $b$ the fourth prime after $a$. A sieve through $4\,001\,000$ checks all $282\,717$ primes $2999\le a<4\,000\,000$. The minimum value of $a-(b-a)^2$ is $27$, attained at $a=3391$, $b=3449$. Thus each of the four primes after $a$ satisfies
+\[
+ x<p\le b<x+\sqrt{x}<\sqrt{2}\,x,\qquad
+ 0<2(p-x)^2/p<2.
+\]
+There are at most three possible floors in (1), so two of the four primes have the same value of $F$. Section 2 applies. For instance, at $m=18\,000\,000$, $x=3000$ and $a=2999$. In fact all four scores coincide.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lrrrr}
+\hline
+$p$ & 3001 & 3011 & 3019 & 3023\\
+$e_m(p)$ & 5999 & 5979 & 5963 & 5955\\
+$2p+e_m(p)$ & 12001 & 12001 & 12001 & 12001\\
+\hline
+\end{tabular}
+\end{center}
+
+\lead{Constant exponents} Start with $m=1799$. Find consecutive primes $p<q\le 2\sqrt m$ for which $e_m(p)-e_m(q)$ is a positive multiple of four. For every integer $n$ in
+\[
+ [m,m+\delta),\qquad \delta=\min\{p-(m\bmod p),\ q-(m\bmod q)\},
+\]
+neither exponent changes, since the upper endpoint is the next multiple of $p$ or $q$. Replace $m$ by $m+\delta$ and repeat until $m\ge18\,000\,000$. The Python verifier searches downwards in $q$, stopping with an error if a witness is absent. It covers the entire range in $12\,653$ intervals. For example, at $1799$ the pair $7,11$ gives $298-178=120$.
+
+\lead{The remaining integers} For $2\le m\le1798$ the Python verifier computes all gaps and retains $m$ exactly when every gap is $0$, $1$ or prime. The output is the list in Theorem 1. There is no positive gap divisible by four at $1798$. This proves sharpness and completes Theorem 1.\hfill$\square$
+
+\topic{An independent calculation}
+The C++ program generates primes by trial division and checks every $2\le m<18\,000\,000$ without skipping intervals. It computes $e_m(p)=(m-s_p(m))/(p-1)$, where $s_p$ is the base-$p$ digit sum. This follows by expanding each floor in Legendre's formula in base $p$. The program also checks the four-prime inequality. Its list, threshold and minimum margin agree with the Python calculation.
+
+\clearpage
+\linespread{1.025}\selectfont
+\topic{6. Formal verification and provenance}
+\lead{Finiteness} The Lean 4.36 project obtains (2) for all sufficiently large $t$ from the formal strong prime number theorem [4]. This proves finiteness and Theorem 2 without a numerical starting point. In this project the theorem \texttt{exact\_of\_theta} takes the explicit bound (2) as a hypothesis. The paper above uses [2] for that bound.
+
+\lead{The exact list} The Lean 4.35 project proves Theorem 1 by another route. It checks $m<2\cdot10^{18}$ by kernel reduction using constant exponents and blocks of four primes. For $x\ge10^9$ it takes $y=x+x/(4\log x)$ and uses Schoenfeld's inequality [5]
+\[
+ |\psi(t)-t|<\frac{\sqrt t\,\log^2t}{8\pi}\qquad(t\ge73.2),
+ \qquad \psi(t)=\sum_{p^k\le t,\ k\ge1}\log p .
+\]
+Schoenfeld assumed the Riemann hypothesis. The project supplies a Lean proof of that hypothesis by replaying the compact proof terms in [6] over the pinned Mathlib version. The \href{https://github.com/AndrewVSutherland/schoenfeld-rh-lean}{SchoenfeldRH project} then gives the inequality. This dependency is confined to this second formal proof.
+
+For clarity, let $L=\log x$. For $t\ge10^9$, one has $\sqrt t\ge2\log^3t$ by evaluating $\sqrt t/\log^3 t$ at $10^9$ and noting that it increases thereafter. Using $0\le\psi(t)-\theta(t)\le2\sqrt t\log t$ gives
+\[
+ -\frac{17t}{240\log t}\le\theta(t)-t\le\frac{t}{48\log t}.
+\]
+Since $y\le21x/20$, subtraction gives $\theta(y)-\theta(x)\ge3x/(20L)$. As $\log y\le21L/20$, there are at least $x/(7L^2)$ primes in the window. The term $2(p-x)^2/p$ is at most $x/(8L^2)$. Since $x>112L^2$, the prime count exceeds $2+x/(8L^2)$, an upper bound on the number of scores. Hence a collision follows as before.
+
+\lead{Checks and disclosure} The \href{\site}{project page} provides both Lean projects, the statements, logs and reproduction commands. The final theorems depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A human initiator requested the investigation, independent checks and formal verification. OpenAI Codex selected the problem, developed the proofs, wrote the programs and Lean files, and drafted this note. No external peer review or claim of priority is implied.
+
+\topic{References}
+\begingroup\small\setlength\parskip{2pt}
+[1] D. Singh, \OEentry\ (2021). See also the \href{https://oeis.org/history?seq=A350046\&start=20}{revision history} for J. E. Schoenfield's discussion.\par
+[2] S. Broadbent, H. Kadiri, A. Lumley, N. Ng and K. Wilk, \href{https://arxiv.org/pdf/2002.11068\#page=16}{Sharper bounds for the Chebyshev function $\theta(x)$}, \textit{Math. Comp.} \textbf{90} (2021), 2281--2315. See Corollary 11.2.\par
+[3] P. Dusart, \href{https://arxiv.org/abs/1002.0442}{Estimates of some functions over primes without R.H.} (2010).\par
+[4] PrimeNumberTheoremAnd contributors, \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/471f10c8164d59ed782680c5cd5d884e632e43c9/PrimeNumberTheoremAnd/StrongPNT.lean}{StrongPNT.lean}, revision 471f10c8.\par
+[5] L. Schoenfeld, \href{https://doi.org/10.1090/S0025-5718-1976-0457374-X}{Sharper bounds for the Chebyshev functions $\theta(x)$ and $\psi(x)$. II}, \textit{Math. Comp.} \textbf{30} (1976), 337--360.\par
+[6] A. Sutherland, \href{https://math.mit.edu/~drew/shortgrh/}{Verification files for the shorter Lean proof of RH and GRH} (2026). \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact}{Compact proof}, revision 72fead10, based on work by L. Alp\"oge with Claude.
+\endgroup
+\end{document}

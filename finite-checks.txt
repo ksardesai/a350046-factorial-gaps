@@ -1,0 +1,11 @@
+Python 3
+Qualifying m through 1798: 2 3 4 5 6 7 8 9 12 13 15 32 35 162 163
+1798 has no positive gap divisible by 4.
+Covered 1799 through 17,999,999 in 12,653 intervals.
+Verified (b-a)^2 < a for 282,717 prime blocks.
+
+C++17
+Prime blocks: 282717. Minimum a - (b-a)^2: 27 at a=3391, b=3449.
+Checked every m from 2 through 17999999. Terms: 2 3 4 5 6 7 8 9 12 13 15 32 35 162 163
+Last m without a positive gap divisible by four: 1798
+Largest right prime of the first witness for m >= 1799: 281 (first at 534935).

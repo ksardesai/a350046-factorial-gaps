@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+.lake/
+*.olean
+*.ilean
+*.ndjson
+*.zst
+replay/
+audit
+*.aux
+*.out
+factorial-gaps.log
